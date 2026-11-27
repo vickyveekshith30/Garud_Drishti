@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: garud_drishti_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-garud_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-garud_pass_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-garud_drishti}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-garud_user} -d ${POSTGRES_DB:-garud_drishti}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: garud_drishti_backend
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg2://garud_user:garud_pass_2026@db:5432/garud_drishti}
+      SECRET_KEY: ${SECRET_KEY:-garud-drishti-super-secret-jwt-key-change-in-production-2026}
+      QR_SIGNING_SECRET: ${QR_SIGNING_SECRET:-garud-drishti-hmac-qr-signing-key-2026}
+      ALGORITHM: ${ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-1440}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      UPLOAD_DIR: /app/uploads
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: garud_drishti_frontend
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+      VITE_WS_URL: ${VITE_WS_URL:-ws://localhost:8000}
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

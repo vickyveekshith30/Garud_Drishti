@@ -1,0 +1,39 @@
+# Render Web Service Blueprint / Configuration for Garud Drishti FastAPI Backend
+# Quick Render Dashboard deploy (recommended for 5-hour sprint):
+#   - Root Directory: backend
+#   - Build Command:  pip install -r requirements.txt
+#   - Start Command:  uvicorn app.main:app --host 0.0.0.0 --port $PORT
+# (If using Render Blueprints from repo root, copy this file to repo root and set rootDir: backend.)
+
+services:
+  - type: web
+    name: garud-drishti-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      # Zero-config SQLite fallback (auto-seeds demo data on startup).
+      # For persistent cloud DB, replace with Render/Neon PostgreSQL URL:
+      # postgresql+psycopg2://USER:PASSWORD@HOST:5432/DB_NAME
+      - key: DATABASE_URL
+        value: sqlite:///./garud_drishti.db
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: QR_SIGNING_SECRET
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: UPLOAD_DIR
+        value: ./uploads
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

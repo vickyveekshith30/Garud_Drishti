@@ -1,0 +1,17 @@
+{
+  "name": "Garud Drishti — Port & Coastal Delay Attribution",
+  "short_name": "Garud Drishti",
+  "description": "Offline-first evidence-based delay tracking and fault-attribution PWA for Indian port & coastal logistics.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b223d",
+  "theme_color": "#0b223d",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
