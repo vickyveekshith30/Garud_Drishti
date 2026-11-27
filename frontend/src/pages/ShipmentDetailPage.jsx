@@ -151,9 +151,9 @@ export default function ShipmentDetailPage() {
 
   if (loading && !shipment) {
     return (
-      <div className="min-h-screen bg-slate-50">
+      <div className="min-h-screen bg-[#fafafa] text-[#0a0a0a]">
         <Navbar />
-        <div className="max-w-7xl mx-auto px-4 py-12 text-center text-sm text-slate-500">
+        <div className="max-w-7xl mx-auto px-4 py-12 text-center text-sm text-[#525252]">
           Loading shipment audit dossier...
         </div>
       </div>
@@ -162,11 +162,13 @@ export default function ShipmentDetailPage() {
 
   if (!shipment) {
     return (
-      <div className="min-h-screen bg-slate-50">
+      <div className="min-h-screen bg-[#fafafa] text-[#0a0a0a]">
         <Navbar />
         <div className="max-w-7xl mx-auto px-4 py-12 text-center">
-          <div className="text-base font-bold text-slate-800 mb-2">Shipment not found</div>
-          <Link to="/" className="text-xs font-semibold text-sky-700 underline">
+          <div className="font-serif text-lg font-bold text-[#0a0a0a] mb-2">
+            Shipment not found
+          </div>
+          <Link to="/" className="text-xs font-semibold text-[#0a0a0a] hover:text-[#ff3232] underline">
             Back to Dashboard
           </Link>
         </div>
@@ -177,7 +179,7 @@ export default function ShipmentDetailPage() {
   const activeBanner = bannerMsg || syncMessage;
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#fafafa] text-[#0a0a0a]">
       <Navbar
         isOffline={isOfflineSim}
         onToggleOffline={toggleOffline}
@@ -188,7 +190,7 @@ export default function ShipmentDetailPage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
         {activeBanner && (
-          <div className="bg-sky-50 border border-sky-200 text-sky-900 rounded-xl px-4 py-3 text-xs font-semibold flex items-center justify-between">
+          <div className="bg-white border border-[#111111] text-[#0a0a0a] rounded-xl px-4 py-3 text-xs font-semibold flex items-center justify-between">
             <span>{activeBanner}</span>
             <button
               type="button"
@@ -196,7 +198,7 @@ export default function ShipmentDetailPage() {
                 setBannerMsg("");
                 setSyncMessage("");
               }}
-              className="underline"
+              className="underline hover:text-[#ff3232]"
             >
               Dismiss
             </button>
@@ -207,29 +209,29 @@ export default function ShipmentDetailPage() {
           <div>
             <Link
               to="/"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-slate-900 mb-2"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#525252] hover:text-[#0a0a0a] mb-2"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Back to Dashboard
             </Link>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 font-mono">
+              <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#0a0a0a]">
                 {shipment.shipment_code}
               </h1>
               <span
                 className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
                   shipment.status === "DELAYED"
-                    ? "bg-rose-100 text-rose-800"
+                    ? "bg-[#ff3232] text-white"
                     : shipment.status === "COMPLETED"
-                    ? "bg-emerald-100 text-emerald-800"
-                    : "bg-sky-100 text-sky-800"
+                    ? "bg-[#0a0a0a] text-white"
+                    : "bg-neutral-100 text-[#171717] border border-[#e5e5e5]"
                 }`}
               >
                 {shipment.status}
               </span>
             </div>
-            <p className="text-sm text-slate-600 mt-1">{shipment.cargo_description}</p>
-            <p className="text-xs text-slate-500">
+            <p className="text-sm text-[#171717] mt-1">{shipment.cargo_description}</p>
+            <p className="text-xs text-[#525252]">
               {shipment.origin_name} &rarr; {shipment.destination_name}
             </p>
           </div>
@@ -238,7 +240,7 @@ export default function ShipmentDetailPage() {
             <button
               type="button"
               onClick={() => setShowQrModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-[#e5e5e5] hover:border-[#111111] text-[#0a0a0a] transition"
             >
               <QrCode className="w-4 h-4" />
               View Signed QR
@@ -249,7 +251,7 @@ export default function ShipmentDetailPage() {
                 setScannerStage(null);
                 setShowScanner(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-maritime-900 hover:bg-maritime-800 text-white"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0a0a0a] hover:bg-[#171717] text-white transition"
             >
               <QrCode className="w-4 h-4" />
               Scan Handover QR
@@ -258,7 +260,7 @@ export default function ShipmentDetailPage() {
               type="button"
               onClick={handleCheckDelays}
               disabled={checkingDelays}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#ff3232] hover:bg-[#e02424] text-white disabled:opacity-50 transition"
             >
               <Activity className="w-4 h-4" />
               {checkingDelays ? "Evaluating..." : "Run Attribution Check"}
@@ -268,27 +270,27 @@ export default function ShipmentDetailPage() {
 
         {/* Map & Timeline Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5">
-            <h2 className="text-sm font-bold text-slate-900 mb-3">
+          <div className="lg:col-span-6 bg-white border border-[#e5e5e5] rounded-2xl p-5">
+            <h2 className="font-serif text-base font-bold text-[#0a0a0a] mb-3">
               Route, Offshore Sea Corridor &amp; Handover Pins
             </h2>
             <ShipmentMap stages={shipment.stages || []} ledger={shipment.ledger || []} />
-            <div className="mt-3 flex flex-wrap gap-3 text-[11px] text-slate-500">
+            <div className="mt-3 flex flex-wrap gap-3 text-[11px] text-[#525252]">
               <span className="inline-flex items-center gap-1">
-                <span className="w-3 h-1 bg-sky-600 inline-block" /> Land/Port Leg
+                <span className="w-3 h-1 bg-[#0a0a0a] inline-block" /> Land/Port Leg
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="w-3 h-1 border-b-2 border-dashed border-teal-700 inline-block" />{" "}
+                <span className="w-3 h-1 border-b-2 border-dashed border-[#525252] inline-block" />{" "}
                 Offshore Sea Route
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block" /> Delayed Stage
+                <span className="w-2.5 h-2.5 rounded-full bg-[#ff3232] inline-block" /> Delayed Stage
               </span>
             </div>
           </div>
 
-          <div className="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5">
-            <h2 className="text-sm font-bold text-slate-900 mb-3">
+          <div className="lg:col-span-6 bg-white border border-[#e5e5e5] rounded-2xl p-5">
+            <h2 className="font-serif text-base font-bold text-[#0a0a0a] mb-3">
               Expected vs. Actual Stage Timeline
             </h2>
             <StageTimeline
@@ -303,12 +305,12 @@ export default function ShipmentDetailPage() {
 
         {/* Verdicts & Resolution Panel */}
         <section className="space-y-3">
-          <h2 className="text-base font-extrabold text-slate-900">
+          <h2 className="font-serif text-lg font-bold text-[#0a0a0a]">
             Deterministic Attribution Verdicts &amp; Audit Certificates (
             {(shipment.verdicts || []).length})
           </h2>
           {(shipment.verdicts || []).length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 text-xs text-slate-500">
+            <div className="bg-white border border-[#e5e5e5] rounded-2xl p-6 text-xs text-[#525252]">
               No delay verdicts triggered yet. Click &ldquo;Run Attribution Check&rdquo; to evaluate
               deadlines and weather telemetry.
             </div>
@@ -331,15 +333,15 @@ export default function ShipmentDetailPage() {
         </section>
 
         {/* SHA-256 Hash-Chained Ledger Viewer */}
-        <section className="bg-white border border-slate-200 rounded-2xl p-5">
+        <section className="bg-white border border-[#e5e5e5] rounded-2xl p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2">
-              <Link2 className="w-5 h-5 text-maritime-900" />
+              <Link2 className="w-5 h-5 text-[#0a0a0a]" />
               <div>
-                <h2 className="text-sm font-bold text-slate-900">
+                <h2 className="font-serif text-base font-bold text-[#0a0a0a]">
                   SHA-256 Hash-Chained Custody Ledger
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#525252]">
                   Cryptographically linked two-party handover blocks
                 </p>
               </div>
@@ -349,7 +351,7 @@ export default function ShipmentDetailPage() {
               type="button"
               onClick={handleVerifyChain}
               disabled={verifyingChain}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-600 text-white disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0a0a0a] hover:bg-[#171717] text-white disabled:opacity-50 transition"
             >
               <ShieldCheck className="w-4 h-4" />
               {verifyingChain ? "Verifying..." : "Verify Ledger Integrity"}
@@ -360,26 +362,26 @@ export default function ShipmentDetailPage() {
             <div
               className={`mb-4 p-3 rounded-xl text-xs font-semibold border flex items-center gap-2 ${
                 chainStatus.is_valid
-                  ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                  : "bg-rose-50 border-rose-200 text-rose-800"
+                  ? "bg-[#0a0a0a] border-[#0a0a0a] text-white"
+                  : "bg-[#fff5f5] border-[#ff3232] text-[#0a0a0a]"
               }`}
             >
               {chainStatus.is_valid ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-white" />
               ) : (
-                <AlertTriangle className="w-4 h-4 shrink-0" />
+                <AlertTriangle className="w-4 h-4 shrink-0 text-[#ff3232]" />
               )}
               <span>{chainStatus.message}</span>
             </div>
           )}
 
           {(shipment.ledger || []).length === 0 ? (
-            <div className="text-xs text-slate-500">No ledger blocks committed yet.</div>
+            <div className="text-xs text-[#525252]">No ledger blocks committed yet.</div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full text-left border-collapse text-xs tabular-nums">
                 <thead>
-                  <tr className="border-b border-slate-200 text-slate-500">
+                  <tr className="border-b border-[#e5e5e5] text-[#525252]">
                     <th className="py-2 pr-3">#</th>
                     <th className="py-2 pr-3">GPS</th>
                     <th className="py-2 pr-3">Previous Hash</th>
@@ -387,24 +389,24 @@ export default function ShipmentDetailPage() {
                     <th className="py-2">Offline Sync</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-mono">
+                <tbody className="divide-y divide-[#e5e5e5] font-mono">
                   {(shipment.ledger || []).map((blk, index) => (
                     <tr key={blk.id}>
-                      <td className="py-2.5 pr-3 font-sans font-bold">
+                      <td className="py-2.5 pr-3 font-sans font-bold text-[#0a0a0a]">
                         {blk.sequence_number || index + 1}
                       </td>
-                      <td className="py-2.5 pr-3">
+                      <td className="py-2.5 pr-3 text-[#171717]">
                         {Number(blk.gps_lat).toFixed(4)}, {Number(blk.gps_lng).toFixed(4)}
                       </td>
-                      <td className="py-2.5 pr-3 text-slate-500">
+                      <td className="py-2.5 pr-3 text-[#525252]">
                         {blk.previous_hash === "GENESIS"
                           ? "GENESIS"
                           : `${blk.previous_hash.slice(0, 14)}...`}
                       </td>
-                      <td className="py-2.5 pr-3 text-maritime-900 font-semibold">
+                      <td className="py-2.5 pr-3 text-[#0a0a0a] font-semibold">
                         {blk.current_hash.slice(0, 22)}...
                       </td>
-                      <td className="py-2.5 font-sans">
+                      <td className="py-2.5 font-sans text-[#171717]">
                         {blk.synced_from_offline ? "Queued Sync" : "Live"}
                       </td>
                     </tr>

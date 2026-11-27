@@ -80,7 +80,7 @@ export default function PortAuthorityDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#fafafa] text-[#0a0a0a]">
       <Navbar
         isOffline={isOfflineSim}
         onToggleOffline={toggleOffline}
@@ -91,23 +91,27 @@ export default function PortAuthorityDashboard() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
         {syncMessage && (
-          <div className="mb-4 bg-sky-50 border border-sky-200 text-sky-900 rounded-xl px-4 py-3 text-xs font-semibold flex items-center justify-between">
+          <div className="mb-4 bg-white border border-[#111111] text-[#0a0a0a] rounded-xl px-4 py-3 text-xs font-semibold flex items-center justify-between">
             <span>{syncMessage}</span>
-            <button type="button" onClick={() => setSyncMessage("")} className="underline">
+            <button
+              type="button"
+              onClick={() => setSyncMessage("")}
+              className="underline hover:text-[#ff3232]"
+            >
               Dismiss
             </button>
           </div>
         )}
 
         {liveAlert && (
-          <div className="mb-5 bg-rose-50 border border-rose-300 text-rose-950 rounded-2xl p-4 flex items-start justify-between gap-3">
+          <div className="mb-5 bg-white border-2 border-[#ff3232] text-[#0a0a0a] rounded-2xl p-4 flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
-              <BellRing className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+              <BellRing className="w-5 h-5 text-[#ff3232] shrink-0 mt-0.5" />
               <div className="text-xs sm:text-sm">
                 <div className="font-bold">
                   Live Telemetry Alert: {liveAlert.shipment_code || liveAlert.event}
                 </div>
-                <p className="text-rose-800 mt-0.5">
+                <p className="text-[#525252] mt-0.5">
                   {liveAlert.explanation ||
                     `Event ${liveAlert.event} recorded for stage ${liveAlert.stage_id}.`}
                 </p>
@@ -116,7 +120,7 @@ export default function PortAuthorityDashboard() {
             <button
               type="button"
               onClick={() => setLiveAlert(null)}
-              className="text-xs font-semibold text-rose-700 hover:underline"
+              className="text-xs font-semibold text-[#0a0a0a] hover:text-[#ff3232] underline"
             >
               Dismiss
             </button>
@@ -124,22 +128,22 @@ export default function PortAuthorityDashboard() {
         )}
 
         <div className="mb-6">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full mb-2">
-            <Building2 className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0a0a0a] bg-white border border-[#111111] px-3 py-1 rounded-full mb-2.5">
+            <Building2 className="w-3.5 h-3.5 text-[#ff3232]" />
             Port Gate, Berth &amp; Coastal Corridor Oversight
           </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#0a0a0a]">
             Port Authority Command View
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
+          <p className="text-xs sm:text-sm text-[#525252] mt-1">
             Monitor port-linked shipments, execute gate/vessel handovers, and review delay verdicts.
           </p>
         </div>
 
         {loading ? (
-          <div className="text-sm text-slate-500 py-10 text-center">Loading port shipments...</div>
+          <div className="text-sm text-[#525252] py-10 text-center">Loading port shipments...</div>
         ) : shipments.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-600">
+          <div className="bg-white border border-[#e5e5e5] rounded-2xl p-8 text-center text-sm text-[#525252]">
             No port-linked shipments currently assigned to this port authority.
           </div>
         ) : (
@@ -147,34 +151,36 @@ export default function PortAuthorityDashboard() {
             {shipments.map((s) => (
               <div
                 key={s.id}
-                className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between"
+                className="bg-white border border-[#e5e5e5] hover:border-[#111111] transition rounded-2xl p-5 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="font-mono text-xs font-bold text-maritime-900 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-md">
+                    <span className="font-mono text-xs font-bold text-[#0a0a0a] bg-[#fafafa] border border-[#e5e5e5] px-2.5 py-0.5 rounded-md">
                       {s.shipment_code}
                     </span>
                     <span
                       className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
                         s.status === "DELAYED"
-                          ? "bg-rose-100 text-rose-800"
-                          : "bg-sky-100 text-sky-800"
+                          ? "bg-[#ff3232] text-white"
+                          : s.status === "COMPLETED"
+                          ? "bg-[#0a0a0a] text-white"
+                          : "bg-neutral-100 text-[#171717] border border-[#e5e5e5]"
                       }`}
                     >
                       {s.status}
                     </span>
                   </div>
-                  <h3 className="font-bold text-base text-slate-900 mb-1">{s.cargo_description}</h3>
-                  <p className="text-xs text-slate-500 mb-4">
+                  <h3 className="font-bold text-base text-[#0a0a0a] mb-1">{s.cargo_description}</h3>
+                  <p className="text-xs text-[#525252] mb-4">
                     {s.origin_name} &rarr; {s.destination_name}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#e5e5e5]">
                   <button
                     type="button"
                     onClick={() => openGateScan(s)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-maritime-900 hover:bg-maritime-800 text-white"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0a0a0a] hover:bg-[#171717] text-white transition"
                   >
                     <QrCode className="w-3.5 h-3.5" />
                     Gate / Custody Scan
@@ -182,7 +188,7 @@ export default function PortAuthorityDashboard() {
 
                   <Link
                     to={`/shipments/${s.id}`}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-neutral-100 border border-[#e5e5e5] hover:border-[#111111] text-[#0a0a0a] transition"
                   >
                     <span>Inspect</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />

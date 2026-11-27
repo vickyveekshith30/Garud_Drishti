@@ -4,7 +4,14 @@
 
 @layer base {
   body {
-    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #fafafa;
+    color: #0a0a0a;
+  }
+
+  ::selection {
+    background-color: #ff3232;
+    color: #ffffff;
   }
 }
 

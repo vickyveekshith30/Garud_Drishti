@@ -200,19 +200,19 @@ export default function ExporterImporterDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#fafafa] text-[#0a0a0a]">
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
         {liveAlert && (
-          <div className="mb-5 bg-sky-50 border border-sky-300 text-sky-950 rounded-2xl p-4 flex items-start justify-between gap-3">
+          <div className="mb-5 bg-white border-2 border-[#ff3232] text-[#0a0a0a] rounded-2xl p-4 flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
-              <BellRing className="w-5 h-5 text-sky-700 shrink-0 mt-0.5" />
+              <BellRing className="w-5 h-5 text-[#ff3232] shrink-0 mt-0.5" />
               <div className="text-xs sm:text-sm">
                 <div className="font-bold">
                   Live Shipment Event: {liveAlert.shipment_code || liveAlert.event}
                 </div>
-                <p className="text-sky-800 mt-0.5">
+                <p className="text-[#525252] mt-0.5">
                   {liveAlert.explanation || `Update: ${liveAlert.event}`}
                 </p>
               </div>
@@ -220,7 +220,7 @@ export default function ExporterImporterDashboard() {
             <button
               type="button"
               onClick={() => setLiveAlert(null)}
-              className="text-xs font-semibold text-sky-800 hover:underline"
+              className="text-xs font-semibold text-[#0a0a0a] hover:text-[#ff3232] underline"
             >
               Dismiss
             </button>
@@ -229,10 +229,10 @@ export default function ExporterImporterDashboard() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#0a0a0a]">
               Exporter &amp; Importer Control Console
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500">
+            <p className="text-xs sm:text-sm text-[#525252] mt-1">
               Issue signed shipment QRs, define weather &amp; penalty clauses, and inspect verdicts.
             </p>
           </div>
@@ -245,21 +245,21 @@ export default function ExporterImporterDashboard() {
               }
               setShowCreate(true);
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-maritime-900 hover:bg-maritime-800 text-white shadow-sm"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#0a0a0a] hover:bg-[#171717] text-white shadow-sm transition"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 text-[#ff3232]" />
             Create New Shipment
           </button>
         </div>
 
-        <div className="inline-flex bg-white border border-slate-200 p-1 rounded-xl mb-6">
+        <div className="inline-flex bg-white border border-[#e5e5e5] p-1 rounded-xl mb-6">
           <button
             type="button"
             onClick={() => setDirection("dispatched")}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
               direction === "dispatched"
-                ? "bg-maritime-900 text-white"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-[#0a0a0a] text-white"
+                : "text-[#525252] hover:text-[#0a0a0a]"
             }`}
           >
             Dispatched Exports
@@ -269,8 +269,8 @@ export default function ExporterImporterDashboard() {
             onClick={() => setDirection("incoming")}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
               direction === "incoming"
-                ? "bg-maritime-900 text-white"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-[#0a0a0a] text-white"
+                : "text-[#525252] hover:text-[#0a0a0a]"
             }`}
           >
             Incoming Imports
@@ -278,11 +278,11 @@ export default function ExporterImporterDashboard() {
         </div>
 
         {loading ? (
-          <div className="text-sm text-slate-500 py-10 text-center">Loading shipments...</div>
+          <div className="text-sm text-[#525252] py-10 text-center">Loading shipments...</div>
         ) : shipments.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center">
-            <Package className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-            <div className="text-sm font-semibold text-slate-700">
+          <div className="bg-white border border-[#e5e5e5] rounded-2xl p-8 text-center">
+            <Package className="w-8 h-8 text-neutral-400 mx-auto mb-2" />
+            <div className="text-sm font-semibold text-[#171717]">
               No {direction} shipments found for your account yet.
             </div>
           </div>
@@ -291,45 +291,45 @@ export default function ExporterImporterDashboard() {
             {shipments.map((s) => (
               <div
                 key={s.id}
-                className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-sky-300 transition flex flex-col justify-between"
+                className="bg-white border border-[#e5e5e5] rounded-2xl p-5 hover:border-[#111111] transition flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="font-mono text-xs font-bold text-maritime-900 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-md">
+                    <span className="font-mono text-xs font-bold text-[#0a0a0a] bg-[#fafafa] border border-[#e5e5e5] px-2.5 py-0.5 rounded-md">
                       {s.shipment_code}
                     </span>
                     <span
                       className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
                         s.status === "DELAYED"
-                          ? "bg-rose-100 text-rose-800"
+                          ? "bg-[#ff3232] text-white"
                           : s.status === "COMPLETED"
-                          ? "bg-emerald-100 text-emerald-800"
-                          : "bg-sky-100 text-sky-800"
+                          ? "bg-[#0a0a0a] text-white"
+                          : "bg-neutral-100 text-[#171717] border border-[#e5e5e5]"
                       }`}
                     >
                       {s.status}
                     </span>
                   </div>
 
-                  <h3 className="font-bold text-base text-slate-900 mb-1">{s.cargo_description}</h3>
-                  <div className="text-xs text-slate-500 mb-3">
+                  <h3 className="font-bold text-base text-[#0a0a0a] mb-1">{s.cargo_description}</h3>
+                  <div className="text-xs text-[#525252] mb-3">
                     {s.origin_name} &rarr; {s.destination_name}
                   </div>
 
-                  <div className="flex flex-wrap gap-2 text-[11px] text-slate-600 bg-slate-50 rounded-xl p-2.5 mb-4">
-                    <span>Wind Limit: <strong>{s.wind_threshold_kmh} km/h</strong></span>
+                  <div className="flex flex-wrap gap-2 text-[11px] text-[#525252] bg-[#fafafa] border border-[#e5e5e5] rounded-xl p-2.5 mb-4 tabular-nums">
+                    <span>Wind Limit: <strong className="text-[#0a0a0a]">{s.wind_threshold_kmh} km/h</strong></span>
                     <span>&bull;</span>
-                    <span>Wave Limit: <strong>{s.wave_threshold_m} m</strong></span>
+                    <span>Wave Limit: <strong className="text-[#0a0a0a]">{s.wave_threshold_m} m</strong></span>
                     <span>&bull;</span>
-                    <span>Rate: <strong>₹{Number(s.penalty_rate_per_hr).toLocaleString("en-IN")}/hr</strong></span>
+                    <span>Rate: <strong className="text-[#0a0a0a]">₹{Number(s.penalty_rate_per_hr).toLocaleString("en-IN")}/hr</strong></span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#e5e5e5]">
                   <button
                     type="button"
                     onClick={() => setQrShipment(s)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-neutral-100 border border-[#e5e5e5] hover:border-[#111111] text-[#0a0a0a] transition"
                   >
                     <QrCode className="w-3.5 h-3.5" />
                     Show Signed QR
@@ -337,7 +337,7 @@ export default function ExporterImporterDashboard() {
 
                   <Link
                     to={`/shipments/${s.id}`}
-                    className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-maritime-900 hover:bg-maritime-800 text-white"
+                    className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0a0a0a] hover:bg-[#171717] text-white transition"
                   >
                     <span>Inspect &amp; Map</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -354,17 +354,19 @@ export default function ExporterImporterDashboard() {
       )}
 
       {showCreate && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-[#111111] max-h-[92vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Ship className="w-5 h-5 text-maritime-900" />
-                <h3 className="text-lg font-bold text-slate-900">Create New Coastal Shipment</h3>
+                <Ship className="w-5 h-5 text-[#ff3232]" />
+                <h3 className="font-serif text-xl font-bold text-[#0a0a0a]">
+                  Create New Coastal Shipment
+                </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCreate(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700"
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-[#0a0a0a] hover:bg-neutral-100"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -373,7 +375,7 @@ export default function ExporterImporterDashboard() {
             <form onSubmit={handleCreateShipment} className="space-y-4 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-[#171717] mb-1">
                     Shipment Code (optional)
                   </label>
                   <input
@@ -381,17 +383,17 @@ export default function ExporterImporterDashboard() {
                     value={shipmentCode}
                     onChange={(e) => setShipmentCode(e.target.value)}
                     placeholder="GD-NMP-2026-105"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-3 py-2 text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-[#171717] mb-1">
                     Importer Stakeholder (EXPORTER_IMPORTER)
                   </label>
                   <select
                     value={importerId}
                     onChange={(e) => setImporterId(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white"
+                    className="w-full rounded-xl border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-3 py-2 text-xs bg-white"
                   >
                     <option value="">-- Optional / Unassigned --</option>
                     {importersList.map((st) => (
@@ -404,7 +406,7 @@ export default function ExporterImporterDashboard() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#171717] mb-1">
                   Cargo Description
                 </label>
                 <input
@@ -412,39 +414,39 @@ export default function ExporterImporterDashboard() {
                   value={cargoDesc}
                   onChange={(e) => setCargoDesc(e.target.value)}
                   placeholder="250 Bags Export Cashews & Spices"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+                  className="w-full rounded-xl border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-3 py-2 text-xs"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Origin</label>
+                  <label className="block text-xs font-semibold text-[#171717] mb-1">Origin</label>
                   <input
                     type="text"
                     value={originName}
                     onChange={(e) => setOriginName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-3 py-2 text-xs"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-[#171717] mb-1">
                     Destination
                   </label>
                   <input
                     type="text"
                     value={destinationName}
                     onChange={(e) => setDestinationName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-3 py-2 text-xs"
                     required
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div className="grid grid-cols-3 gap-2.5 bg-[#fafafa] p-3 rounded-xl border border-[#e5e5e5] tabular-nums">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                  <label className="block text-[11px] font-semibold text-[#525252] mb-1">
                     Wind Limit (km/h)
                   </label>
                   <input
@@ -452,11 +454,11 @@ export default function ExporterImporterDashboard() {
                     step="0.1"
                     value={windThreshold}
                     onChange={(e) => setWindThreshold(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
+                    className="w-full rounded-lg border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-2.5 py-1.5 text-xs bg-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                  <label className="block text-[11px] font-semibold text-[#525252] mb-1">
                     Wave Limit (m)
                   </label>
                   <input
@@ -464,11 +466,11 @@ export default function ExporterImporterDashboard() {
                     step="0.1"
                     value={waveThreshold}
                     onChange={(e) => setWaveThreshold(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
+                    className="w-full rounded-lg border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-2.5 py-1.5 text-xs bg-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                  <label className="block text-[11px] font-semibold text-[#525252] mb-1">
                     Penalty (₹/hr)
                   </label>
                   <input
@@ -476,29 +478,30 @@ export default function ExporterImporterDashboard() {
                     step="100"
                     value={penaltyRate}
                     onChange={(e) => setPenaltyRate(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
+                    className="w-full rounded-lg border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-2.5 py-1.5 text-xs bg-white"
                   />
                 </div>
               </div>
 
-              <label className="flex items-center gap-2 text-xs text-slate-700">
+              <label className="flex items-center gap-2 text-xs text-[#171717]">
                 <input
                   type="checkbox"
                   checked={weatherWaived}
                   onChange={(e) => setWeatherWaived(e.target.checked)}
+                  className="accent-[#0a0a0a]"
                 />
                 Waive negligence penalty (₹0) on verified severe weather / force majeure
               </label>
 
-              <div className="border-t border-slate-200 pt-3">
+              <div className="border-t border-[#e5e5e5] pt-3">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-slate-800">
+                  <span className="text-xs font-bold text-[#0a0a0a]">
                     Multi-Stage Custody Route ({stages.length} stage{stages.length === 1 ? "" : "s"})
                   </span>
                   <button
                     type="button"
                     onClick={addStage}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-neutral-100 text-[#0a0a0a] border border-[#111111]"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add Stage
                   </button>
@@ -508,18 +511,19 @@ export default function ExporterImporterDashboard() {
                   {stages.map((st, idx) => (
                     <div
                       key={idx}
-                      className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2"
+                      className="rounded-xl border border-[#e5e5e5] bg-[#fafafa] p-3 space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold text-maritime-900">
+                        <span className="text-[11px] font-bold text-[#0a0a0a]">
                           Stage #{idx + 1}
                         </span>
                         <div className="flex items-center gap-3">
-                          <label className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-teal-800">
+                          <label className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#171717]">
                             <input
                               type="checkbox"
                               checked={st.is_sea_leg}
                               onChange={(e) => updateStage(idx, "is_sea_leg", e.target.checked)}
+                              className="accent-[#0a0a0a]"
                             />
                             Offshore Sea Leg
                           </label>
@@ -527,7 +531,7 @@ export default function ExporterImporterDashboard() {
                             <button
                               type="button"
                               onClick={() => removeStage(idx)}
-                              className="text-rose-600 hover:text-rose-800"
+                              className="text-[#ff3232] hover:text-[#e02424]"
                               title="Remove stage"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -542,25 +546,25 @@ export default function ExporterImporterDashboard() {
                           value={st.stage_name}
                           onChange={(e) => updateStage(idx, "stage_name", e.target.value)}
                           placeholder="Stage name"
-                          className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
+                          className="rounded-lg border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-2.5 py-1.5 text-xs bg-white"
                           required
                         />
                         <input
                           type="datetime-local"
                           value={st.expected_deadline}
                           onChange={(e) => updateStage(idx, "expected_deadline", e.target.value)}
-                          className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
+                          className="rounded-lg border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-2.5 py-1.5 text-xs bg-white"
                           required
                         />
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
-                          <label className="block text-[10px] text-slate-500 mb-0.5">Giver</label>
+                          <label className="block text-[10px] text-[#525252] mb-0.5">Giver</label>
                           <select
                             value={st.giver_id}
                             onChange={(e) => updateStage(idx, "giver_id", e.target.value)}
-                            className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white"
+                            className="w-full rounded-lg border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-2 py-1.5 text-xs bg-white"
                           >
                             {stakeholders.map((u) => (
                               <option key={u.id} value={u.id}>
@@ -570,11 +574,11 @@ export default function ExporterImporterDashboard() {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-[10px] text-slate-500 mb-0.5">Receiver</label>
+                          <label className="block text-[10px] text-[#525252] mb-0.5">Receiver</label>
                           <select
                             value={st.receiver_id}
                             onChange={(e) => updateStage(idx, "receiver_id", e.target.value)}
-                            className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white"
+                            className="w-full rounded-lg border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-2 py-1.5 text-xs bg-white"
                           >
                             {stakeholders.map((u) => (
                               <option key={u.id} value={u.id}>
@@ -585,14 +589,14 @@ export default function ExporterImporterDashboard() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-4 gap-1.5">
+                      <div className="grid grid-cols-4 gap-1.5 tabular-nums">
                         <input
                           type="number"
                           step="any"
                           value={st.origin_lat}
                           onChange={(e) => updateStage(idx, "origin_lat", e.target.value)}
                           placeholder="Orig Lat"
-                          className="rounded-lg border border-slate-300 px-2 py-1 text-[11px] bg-white"
+                          className="rounded-lg border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-2 py-1 text-[11px] bg-white"
                           required
                         />
                         <input
@@ -601,7 +605,7 @@ export default function ExporterImporterDashboard() {
                           value={st.origin_lng}
                           onChange={(e) => updateStage(idx, "origin_lng", e.target.value)}
                           placeholder="Orig Lng"
-                          className="rounded-lg border border-slate-300 px-2 py-1 text-[11px] bg-white"
+                          className="rounded-lg border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-2 py-1 text-[11px] bg-white"
                           required
                         />
                         <input
@@ -610,7 +614,7 @@ export default function ExporterImporterDashboard() {
                           value={st.dest_lat}
                           onChange={(e) => updateStage(idx, "dest_lat", e.target.value)}
                           placeholder="Dest Lat"
-                          className="rounded-lg border border-slate-300 px-2 py-1 text-[11px] bg-white"
+                          className="rounded-lg border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-2 py-1 text-[11px] bg-white"
                           required
                         />
                         <input
@@ -619,7 +623,7 @@ export default function ExporterImporterDashboard() {
                           value={st.dest_lng}
                           onChange={(e) => updateStage(idx, "dest_lng", e.target.value)}
                           placeholder="Dest Lng"
-                          className="rounded-lg border border-slate-300 px-2 py-1 text-[11px] bg-white"
+                          className="rounded-lg border border-[#e5e5e5] focus:border-[#0a0a0a] focus:outline-none px-2 py-1 text-[11px] bg-white"
                           required
                         />
                       </div>
@@ -629,7 +633,7 @@ export default function ExporterImporterDashboard() {
               </div>
 
               {createError && (
-                <div className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-2.5">
+                <div className="text-xs font-medium text-[#0a0a0a] bg-[#fff5f5] border border-[#ff3232] rounded-xl p-2.5">
                   {createError}
                 </div>
               )}
@@ -638,14 +642,14 @@ export default function ExporterImporterDashboard() {
                 <button
                   type="button"
                   onClick={() => setShowCreate(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-neutral-100 border border-[#e5e5e5] text-[#0a0a0a]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-maritime-900 hover:bg-maritime-800 text-white"
+                  className="px-4 py-2 rounded-xl text-xs font-bold bg-[#0a0a0a] hover:bg-[#171717] text-white disabled:opacity-50"
                 >
                   {creating ? "Creating..." : "Create & Sign QR"}
                 </button>

@@ -3,13 +3,26 @@ export default {
   content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        serif: ['"Playfair Display"', "Georgia", "Cambria", '"Times New Roman"', "Times", "serif"],
+        sans: ['"Inter"', "system-ui", "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "sans-serif"],
+      },
       colors: {
-        maritime: {
-          950: "#061324",
-          900: "#0b223d",
-          800: "#12345b",
-          700: "#194a7a",
-          600: "#1d639e",
+        accent: {
+          DEFAULT: "#ff3232",
+          hover: "#e02424",
+          soft: "#fff5f5",
+          border: "#ffbdbd",
+        },
+        ink: {
+          DEFAULT: "#0a0a0a",
+          muted: "#525252",
+          soft: "#171717",
+        },
+        paper: {
+          DEFAULT: "#ffffff",
+          soft: "#fafafa",
+          line: "#e5e5e5",
         },
       },
     },
